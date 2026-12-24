@@ -12,6 +12,8 @@ local Commands = {}
 
 --- The pane with the notebook, for the command that hides it.
 Commands.sidebar = nil :: UI.Node?
+--- Set by the sidebar: edits a page's or section's name in place, by its ID.
+Commands.on_rename = nil :: any
 
 local desk: Desk.App
 local key = ActionManager.key
@@ -45,16 +47,6 @@ local function askName(title: string, name: string, done: (name: string) -> ())
     }), {title = title})
 end
 
-function Commands.renamePage(page: Notebook.Page)
-    askName("Rename page", page.name, function(name)
-        local notebook = Book.notebook
-        if notebook then
-            notebook:rename(page, name)
-            Book.structureChanged()
-        end
-    end)
-end
-
 local function currentPage(): (Notebook.Page?, Notebook.Section?)
     local notebook = Book.notebook
     if notebook then
@@ -84,15 +76,7 @@ end
 function Commands.sectionMenu(section: Notebook.Section): { any }
     return {
         {label = "New Page", icon = RES.icons.lucide.file_plus, run = function() newPage(section.id) end},
-        {label = "Rename…", run = function()
-            askName("Rename section", section.name, function(name)
-                local notebook = Book.notebook
-                if notebook then
-                    notebook:rename(section, name)
-                    Book.structureChanged()
-                end
-            end)
-        end},
+        {label = "Rename", run = function() Commands.on_rename(section.id) end},
         "-",
         {label = "Delete…", icon = RES.icons.lucide.trash_2, run = function() deleteSection(section) end},
     }
@@ -193,15 +177,14 @@ function Commands.register(app: Desk.App)
             end
         end)
     end})
-    command("new_section", "New Section…", {icon = icons.folder_plus, run = function()
-        askName("New section", "Section", function(name)
-            local notebook = Book.notebook
-            if notebook then
-                local section = notebook:addSection(name)
-                Book.structureChanged()
-                Book.turnTo(section.pages[1].id)
-            end
-        end)
+    command("new_section", "New Section", {icon = icons.folder_plus, run = function()
+        local notebook = Book.notebook
+        if notebook then
+            local section = notebook:addSection("Section")
+            Book.structureChanged()
+            Book.turnTo(section.pages[1].id)
+            Commands.on_rename(section.id)
+        end
     end})
     command("new_page", "New Page", {icon = icons.file_plus, shortcut = key(KEY.N, {ctrl = true}), run = function()
         local page, section = currentPage()
@@ -212,10 +195,10 @@ function Commands.register(app: Desk.App)
             newPage(notebook.sections[1].id)
         end
     end})
-    command("rename_page", "Rename Page…", {shortcut = key(KEY.F2), run = function()
+    command("rename_page", "Rename Page", {shortcut = key(KEY.F2), run = function()
         local page = currentPage()
         if page then
-            Commands.renamePage(page)
+            Commands.on_rename(page.id)
         end
     end})
     command("delete_page", "Delete Page", {icon = icons.trash_2, run = function()
