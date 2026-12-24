@@ -1,0 +1,6 @@
+{
+    "aliases": {
+        "core": "./snek_luau/core",
+        "src": "./src"
+    }
+}

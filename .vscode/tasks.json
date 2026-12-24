@@ -1,0 +1,335 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "[Debug] Compile",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/compile.py",
+                "debug",
+                "--project",
+                "${workspaceFolder}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "[Debug] Build Resources",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "build-resources"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Update Story IDs",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "update-story-ids"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Update Language Files",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "update-language-files"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "[Debug] Run",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "run"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "[Test] Run",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "test"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "[Test] Testbed",
+            "detail": "Compile, build, and run the engine's testbed in its own build folder. Run after any engine change.",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "testbed"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "test"
+        },
+        {
+            "label": "[Debug] Run Testbed",
+            "detail": "Open the engine testbed's demo picker. Run [Test] Testbed first after engine changes, since this doesn't compile.",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "--project",
+                "${workspaceFolder}/snek_luau/testbed",
+                "run"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "[Debug] Run Testbed Demo...",
+            "detail": "Open one testbed demo, such as physics:box2d.",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "--project",
+                "${workspaceFolder}/snek_luau/testbed",
+                "run",
+                "--demo=${input:testbed_demo}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "[Debug] Compile, Build Resources, and Run",
+            "dependsOn": [
+                "[Debug] Compile",
+                "[Debug] Build Resources",
+                "[Debug] Run"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            "label": "[Debug] Build Resources and Run",
+            "dependsOn": [
+                "[Debug] Build Resources",
+                "[Debug] Run"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            "label": "[Release] Build",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "build-release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "[Release] Run",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "run-release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "[Release] Build and Run",
+            "dependsOn": [
+                "[Release] Build",
+                "[Release] Run"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            "label": "[Web] Build",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "build-web"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "[Web] Bundle Src and Resources",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "bundle-web"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "Export Music...",
+            "detail": "Export every song of the open music project (res/music/*.snt or .luau) to build/music/.",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "--project",
+                "${workspaceFolder}",
+                "export-music",
+                "${file}",
+                "--format",
+                "${input:music_export_format}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Count Lines of Code",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/game_stats.py",
+                "lines",
+                "--project",
+                "${workspaceFolder}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Count Words",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/game_stats.py",
+                "words",
+                "--project",
+                "${workspaceFolder}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "testbed_demo",
+            "type": "promptString",
+            "description": "Testbed demo: a number, key, or key:variant from snek_luau/testbed/src/demos/index.luau (for example physics:box2d)"
+        },
+        {
+            "id": "music_export_format",
+            "type": "pickString",
+            "description": "Export songs as",
+            "options": [
+                "ogg",
+                "wav"
+            ],
+            "default": "ogg"
+        }
+    ]
+}

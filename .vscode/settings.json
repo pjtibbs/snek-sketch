@@ -1,0 +1,15 @@
+{
+    "C_Cpp.default.compilerPath": "C:/Gamedev/w64devkit/bin/gcc.exe",
+    "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+    "C_Cpp.default.compileCommands": [
+        "${workspaceFolder}/build/temp/cmake/release/compile_commands.json",
+        "${workspaceFolder}/build/temp/cmake/debug/compile_commands.json"
+    ],
+    "luau-lsp.platform.type": "standard",
+    "luau-lsp.fflags.enableNewSolver": true,
+    "luau-lsp.types.definitionFiles": {
+        "@snek": "snek_luau/snek.d.luau",
+        "@snek-resources": ".vscode/snek-resources.d.luau"
+    },
+    "cmake.sourceDirectory": "${workspaceFolder}/snek_luau"
+}
