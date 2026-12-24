@@ -341,7 +341,7 @@ function Commands.register(app: Desk.App)
     command("fullscreen", "Full Screen", {shortcut = key(KEY.F11), checked = snek.isFullscreen,
         run = function() snek.setFullscreen(not snek.isFullscreen()) end})
     command("shortcuts", "Shortcuts…", {icon = icons.settings, run = function()
-        app:dialog(UI.scroll({width = 560, height = 520, child = app:shortcutsPage()} :: any), {title = "Shortcuts"})
+        app:dialog(UI.column({width = 640}, {app:shortcutsPage()}), {title = "Shortcuts"})
     end})
     command("quit", "Quit", {shortcut = key(KEY.Q, {ctrl = true}), run = function()
         Commands.close()
