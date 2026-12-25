@@ -106,7 +106,7 @@
         },
         {
             "label": "[Test] Testbed",
-            "detail": "Compile, build, and run the engine's testbed in its own build folder. Run after any engine change.",
+            "detail": "Compile, build, and run the engine's testbed in its own build folder. Run before committing an engine change that could break it.",
             "type": "process",
             "command": "${workspaceFolder}/venv/bin/python",
             "windows": {
