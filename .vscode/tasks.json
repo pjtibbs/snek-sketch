@@ -142,6 +142,26 @@
             "problemMatcher": []
         },
         {
+            "label": "[Debug] Run Testbed (Discrete GPU)",
+            "detail": "Open the engine testbed's demo picker on the discrete GPU instead of the integrated one. Run [Test] Testbed first after engine changes, since this doesn't compile.",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "--project",
+                "${workspaceFolder}/snek_luau/testbed",
+                "run",
+                "--gpu=discrete"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "[Debug] Run Testbed Demo...",
             "detail": "Open one testbed demo, such as physics:box2d.",
             "type": "process",
