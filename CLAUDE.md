@@ -9,7 +9,7 @@ The rules every Snek project shares are in [snek_luau/docs/project_guide.md](sne
 ## Layout
 
 - `src/main.luau` is the entry point; `src/config.luau` sets the viewport; `src/settings.luau` holds the app's settings.
-- `src/notebook.luau` is a notebook on disk: it never deletes a drawing. `src/book.luau` is the open one: turning pages, saving, and the page in view. `src/lasso.luau` moves parts of a page.
+- `src/notebook.luau` is a notebook on disk: it never deletes a drawing, and its lock keeps a second window from opening it. `src/book.luau` is the open one: turning pages, saving, and the page in view. `src/lasso.luau` moves parts of a page.
 - `src/canvas.luau` draws and takes the pen, `src/sidebar.luau` and `src/thumbnails.luau` show the notebook, `src/tools.luau` has the brushes, and `src/commands.luau` every menu and shortcut.
 - `tests/` holds the app's specs (`*.spec.luau`), and `tests/drive/` scripted input for looking at it: see [app tools](snek_luau/docs/api/app_tools.md#coredrive-scripted-input).
 

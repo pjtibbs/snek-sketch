@@ -122,7 +122,8 @@ local function findRoot(): string
     return if documents then documents .. "/Snek Sketches" else "user://notebooks"
 end
 
---- The notebook that was open, else any there is, else a new one.
+--- The notebook that was open, else any there is, else a new one. None when another window has it: the user chooses then,
+--- since a notebook that's opened here is also the one that the next start opens.
 local function openLast()
     local values = GameSettings.values
     local problem: string? = nil
@@ -131,12 +132,18 @@ local function openLast()
     if values.notebook ~= "" and allowed then
         problem = Book.openNotebook(values.notebook, values.page)
     end
-    if not Book.notebook then
+    if not Book.notebook and problem ~= Notebook.OPEN_ELSEWHERE then
         local found = Notebook.list(Book.root)[1]
         local other = if found then Book.openNotebook(found.folder) else Book.newNotebook("Sketchbook")
         problem = problem or other
     end
-    if problem then
+    if problem == Notebook.OPEN_ELSEWHERE then
+        desk:message({title = "Already open", message = "Your notebook is open in another Snek Sketch window. "
+            .. "To draw in another one here, choose it in File > Notebooks.", choices = {
+            {text = "Close this window", on_choose = Commands.close},
+            {text = "Choose another"},
+        }, cancel = 2})
+    elseif problem then
         desk:message({title = "Can't open the notebook", message = problem, choices = {{text = "OK"}}})
     end
 end

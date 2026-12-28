@@ -194,13 +194,26 @@ end
 
 --- Opens a notebook's folder at the page it was left on. nil, or why it can't; the old notebook stays open then.
 function Book.openNotebook(folder: string, page: string?): string?
+    folder = string.gsub(folder, "/+$", "")
+    local before = Book.notebook
+    if before and string.lower(before.folder) == string.lower(folder) then
+        return nil
+    end
     local problem = Book.saveAll()
     if problem then
         return `the open notebook can't be saved: {problem}`
     end
+    local locked = Notebook.lock(folder)
+    if locked then
+        return locked
+    end
     local notebook, open_problem = Notebook.open(folder)
     if not notebook then
+        Notebook.unlock(folder)
         return open_problem
+    end
+    if before then
+        Notebook.unlock(before.folder)
     end
     for _, entry in open do
         entry.page:release()

@@ -4,16 +4,19 @@
 local Settings = require("@core/settings")
 local WindowState = require("@core/window_state")
 
---- Hidden runs start fresh, and leave the user's settings alone.
+--- Hidden runs and specs start fresh, and leave the user's settings alone.
 local path = "user://settings.luau"
-if table.find(snek.getArguments(), "--hidden") then
-    path = "user://hidden_run/settings.luau"
+local testing = table.find(snek.getArguments(), "--test") ~= nil
+if testing or table.find(snek.getArguments(), "--hidden") then
+    path = if testing then "user://spec_run/settings.luau" else "user://hidden_run/settings.luau"
     snek.remove(path)
     snek.remove(path .. ".bak")
 end
 
 return Settings.new({
     path = path,
+    -- Specs have no window to apply them to.
+    apply = not testing,
     defaults = {
         gamepads = false,
         window_width = 1600,

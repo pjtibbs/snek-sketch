@@ -1,6 +1,7 @@
 --!strict
 -- Notebooks on disk (src/notebook.luau), in the specs' own user folder.
 local Spec = require("@core/spec")
+local Book = require("@src/book")
 local Notebook = require("@src/notebook")
 
 local ROOT = "user://spec_notebooks"
@@ -98,4 +99,45 @@ Spec.test("pages survive a lost or broken index", function()
     snek.writeLuau(notebook.folder .. "/notebook.luau", {format = 99, name = "New", sections = {}})
     Spec.equal((Notebook.open(notebook.folder)), nil)
     Spec.equal(snek.readLuau(notebook.folder .. "/notebook.luau").format, 99)
+end)
+
+Spec.test("a notebook that a window has open is locked until it lets go", function()
+    local notebook = fresh("Locked")
+    Spec.equal(Notebook.lock(notebook.folder), nil)
+    Spec.equal(Notebook.lock(notebook.folder), Notebook.OPEN_ELSEWHERE)
+    -- The lock is no part of the notebook.
+    Spec.equal(names(reopened(notebook)), "Sketches: Page 1")
+    local other = assert((Notebook.create(ROOT, "Free")))
+    Spec.equal(Notebook.lock(other.folder), nil)
+    Notebook.unlock(other.folder)
+    Notebook.unlock(notebook.folder)
+    Spec.equal(Notebook.lock(notebook.folder), nil)
+    Notebook.unlock(notebook.folder)
+    Spec.equal(#(snek.list(notebook.folder, {folders = false}) or {}), 1)
+    -- Asking for a folder that isn't there doesn't make it.
+    Spec.truthy(Notebook.lock(ROOT .. "/nothing"))
+    Spec.equal(snek.pathInfo(ROOT .. "/nothing"), nil)
+end)
+
+Spec.test("the open book holds its notebook's lock, and gives up the one before", function()
+    local first = fresh("First")
+    local second = assert((Notebook.create(ROOT, "Second")))
+    Spec.equal(Book.openNotebook(first.folder), nil)
+    Spec.equal(Notebook.lock(first.folder), Notebook.OPEN_ELSEWHERE)
+    -- Opening the one that's open already changes nothing.
+    local open = Book.notebook
+    Spec.equal(Book.openNotebook(string.upper(first.folder) .. "/"), nil)
+    Spec.equal(Book.notebook, open)
+
+    -- Another window has the second one, so the first stays open.
+    Spec.equal(Notebook.lock(second.folder), nil)
+    Spec.equal(Book.openNotebook(second.folder), Notebook.OPEN_ELSEWHERE)
+    Spec.equal(Book.notebook, open)
+    Notebook.unlock(second.folder)
+
+    Spec.equal(Book.openNotebook(second.folder), nil)
+    Spec.equal(Notebook.lock(first.folder), nil)
+    Notebook.unlock(first.folder)
+    Spec.equal(Notebook.lock(second.folder), Notebook.OPEN_ELSEWHERE)
+    Notebook.unlock(second.folder)
 end)

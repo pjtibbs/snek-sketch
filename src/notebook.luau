@@ -23,6 +23,10 @@ type Data = {
 export type Notebook = typeof(setmetatable({} :: Data, Notebook))
 
 Notebook.INDEX = "notebook.luau"
+--- Why a notebook can't be opened while another window of the app has it.
+Notebook.OPEN_ELSEWHERE = "it's already open in another Snek Sketch window"
+-- There while a window has the notebook open. OneDrive skips names like this, and would otherwise wait for the file.
+local LOCK = "~$open.tmp"
 local FORMAT = 1
 local ID_LETTERS = "abcdefghijkmnpqrstuvwxyz23456789"
 local FOUND = "Found pages"
@@ -125,6 +129,22 @@ local function adoptUnknownPages(self: Notebook): boolean
         table.insert(self.sections, {id = newId(), name = FOUND, pages = found})
     end
     return #found > 0
+end
+
+--- Keeps other windows of the app from opening a notebook, since each would save its own pages over the other's. Lasts
+--- until unlock, or until the app ends in any way. nil, or why the notebook can't be opened.
+function Notebook.lock(folder: string): string?
+    -- Locking would make a folder that isn't there.
+    if not snek.pathInfo(folder) then
+        return "there is no notebook in that folder"
+    end
+    local _, problem = snek.lockFile(`{folder}/{LOCK}`)
+    -- Any other problem is no reason to keep the drawings from being seen.
+    return if problem == "in_use" then Notebook.OPEN_ELSEWHERE else nil
+end
+
+function Notebook.unlock(folder: string)
+    snek.unlockFile(`{folder}/{LOCK}`)
 end
 
 --- Opens a notebook's folder. An index that can't be understood is kept as notebook.broken.luau, and the pages are

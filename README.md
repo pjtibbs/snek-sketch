@@ -18,7 +18,7 @@ With the lasso, draw around something, then drag it, turn it by the handle on to
 
 ## Notebooks
 
-They are folders in `Documents/Snek Sketches`. Each has a readable `notebook.luau` with its sections and pages, a file for each page in `pages/`, and deleted pages in `trash/`. Pages save themselves a second after the pen stops.
+They are folders in `Documents/Snek Sketches`. Each has a readable `notebook.luau` with its sections and pages, a file for each page in `pages/`, and deleted pages in `trash/`. Pages save themselves a second after the pen stops. A notebook opens in one window at a time, so that two never save over each other.
 
 ## Setup on a new machine
 
