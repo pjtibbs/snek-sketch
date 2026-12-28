@@ -4,6 +4,7 @@
     "version": "0.1.0.0",
     "title": "Snek Sketch",
     "description": "Snek Sketch: a sketchbook",
+    "icon": "icon.snv",
     "debug_symbols": false,
     "enable_dynamic_fonts": true,
     "enable_box2d": false,

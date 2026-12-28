@@ -1,0 +1,175 @@
+return {
+    artboards = {
+        {
+            background = "#ffffff00",
+            height = 1000,
+            id = "art",
+            name = "Art",
+            nodes = {
+                {
+                    children = {
+                        {
+                            id = "n49",
+                            kind = "shape",
+                            name = "Body",
+                            paths = {
+                                {
+                                    points = {
+                                        { 1, -459.8, 459.8 },
+                                        { 2, -341.7, 188.9, 0, 0, 124.2, -130.4 },
+                                        { 3, 51.5, -224, -124.2, 130.4, 31.8, -31.8 },
+                                        { 4, 169.6, -410, -56.6, 56.6, 66.4, -66.4 },
+                                        { 5, 410, -410, -66.4, -66.4, 66.4, 66.4 },
+                                        { 6, 410, -169.6, 66.4, -66.4, -56.6, 56.6 },
+                                        { 7, 224, -51.5, 31.8, -31.8, -130.4, 124.2 },
+                                        { 8, -188.9, 341.7, 130.4, -124.2, 0, 0 },
+                                    },
+                                },
+                            },
+                            styles = { "y13" },
+                        },
+                        {
+                            fill = { swatch = "s11" },
+                            id = "n50",
+                            kind = "shape",
+                            name = "Lead",
+                            paths = {
+                                {
+                                    points = {
+                                        { 1, -51.25, 51.25 },
+                                        { 2, -6.55, -51.25 },
+                                        { 3, 4.65, -4.65, -15.6, -15.6, 15.6, 15.6 },
+                                        { 4, 51.25, 6.55 },
+                                    },
+                                },
+                            },
+                            stroke = {
+                                paint = { swatch = "s11" },
+                                width = 31.25,
+                            },
+                            x = -408.55,
+                            y = 408.55,
+                        },
+                        {
+                            id = "n51",
+                            kind = "shape",
+                            name = "Sharpened edge",
+                            paths = {
+                                {
+                                    closed = false,
+                                    points = {
+                                        { 1, -76.4, -76.4, 0, 0, 29.7, 4.2 },
+                                        { 2, -53.8, 2.8, 19.8, -36.8, 36.8, -8.5 },
+                                        { 3, -2.8, 53.7, 8.5, -36.8, 36.8, -19.8 },
+                                        { 4, 76.4, 76.4, -4.2, -29.7, 0, 0 },
+                                    },
+                                },
+                            },
+                            stroke = {
+                                paint = { swatch = "s11" },
+                                width = 31.25,
+                            },
+                            x = -265.3,
+                            y = 265.3,
+                        },
+                        {
+                            fill = { swatch = "s11" },
+                            id = "n52",
+                            kind = "shape",
+                            name = "Left eye",
+                            paths = {
+                                {
+                                    points = {
+                                        { 1, 35.15, 0, 0, -19.413, 0, 19.413, "smooth" },
+                                        { 2, 0, 35.15, 19.413, 0, -19.413, 0, "smooth" },
+                                        { 3, -35.15, 0, 0, 19.413, 0, -19.413, "smooth" },
+                                        { 4, 0, -35.15, -19.413, 0, 19.413, 0, "smooth" },
+                                    },
+                                },
+                            },
+                            x = 222.55,
+                            y = -364.05,
+                        },
+                        {
+                            fill = { swatch = "s11" },
+                            id = "n53",
+                            kind = "shape",
+                            name = "Right eye",
+                            paths = {
+                                {
+                                    points = {
+                                        { 1, 35.15, 0, 0, -19.413, 0, 19.413, "smooth" },
+                                        { 2, 0, 35.15, 19.413, 0, -19.413, 0, "smooth" },
+                                        { 3, -35.15, 0, 0, 19.413, 0, -19.413, "smooth" },
+                                        { 4, 0, -35.15, -19.413, 0, 19.413, 0, "smooth" },
+                                    },
+                                },
+                            },
+                            x = 330.05,
+                            y = -256.55,
+                        },
+                    },
+                    id = "n54",
+                    kind = "group",
+                    name = "Snek",
+                    pivot_x = 0,
+                    pivot_y = 0,
+                    x = 500,
+                    y = 500,
+                },
+            },
+            width = 1000,
+        },
+    },
+    editor = {
+        key = "6b32cb361711df",
+        view = { angle = 0, x = 500, y = 500, zoom = 0.73 },
+    },
+    format = 1,
+    palettes = {
+        {
+            colors = {
+                s1 = "#2c2a32",
+                s10 = "#e8b088",
+                s11 = "#3e3546",
+                s12 = "#ffffff",
+                s2 = "#f7f3e9",
+                s3 = "#c8503c",
+                s4 = "#e6823c",
+                s5 = "#f2b03c",
+                s6 = "#7a9a4e",
+                s7 = "#3c8c96",
+                s8 = "#3c5a96",
+                s9 = "#e8a0a0",
+            },
+            id = "main",
+            name = "Main",
+        },
+    },
+    styles = {
+        {
+            fill = { swatch = "s12" },
+            id = "y13",
+            name = "Snek",
+            stroke = {
+                ends = "round",
+                paint = { swatch = "s11" },
+                width = 31.25,
+            },
+        },
+    },
+    swatches = {
+        { id = "s1", name = "Ink" },
+        { id = "s2", name = "Paper" },
+        { id = "s3", name = "Red" },
+        { id = "s4", name = "Orange" },
+        { id = "s5", name = "Yellow" },
+        { id = "s6", name = "Green" },
+        { id = "s7", name = "Teal" },
+        { id = "s8", name = "Blue" },
+        { id = "s9", name = "Pink" },
+        { id = "s10", name = "Skin" },
+        { id = "s11", name = "Snek outline" },
+        { id = "s12", name = "Snek white" },
+    },
+}
