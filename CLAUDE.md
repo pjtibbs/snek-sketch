@@ -16,4 +16,4 @@ The rules every Snek project shares are in [snek_luau/docs/project_guide.md](sne
 ## Checks
 
 - For something to look at in a hidden run, add `--drive=tests/drive/lasso.luau`, or another script in that folder.
-- **Never test on the real notebooks.** `--notebooks=<folder>` picks another folder for one run. Hidden runs without it use `user://hidden_run`, and always their own settings.
+- **Never test on the real notebooks.** `--notebooks=<folder>` picks another folder for one run. Hidden runs without it use `user://hidden_run`, and always their own settings. Other debug runs use `user://notebooks`, and only the installed app uses the ones in Documents: see [desktop apps](snek_luau/docs/desktop_apps.md). A debug build's settings are a copy of the installed app's, so they name the real notebook that was open, which `openLast` in `src/main.luau` refuses.

@@ -243,6 +243,22 @@
             "problemMatcher": []
         },
         {
+            "label": "[Release] Install",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "install"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "[Web] Build",
             "type": "process",
             "command": "${workspaceFolder}/venv/bin/python",

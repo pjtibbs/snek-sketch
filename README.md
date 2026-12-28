@@ -35,3 +35,5 @@ python snek_luau/tools/new_project.py --setup
 ## Everyday tasks
 
 Open the folder in VS Code and use the tasks: **[Debug] Compile, Build Resources, and Run** after engine or resource changes, **[Debug] Run** for script changes (or F5 in the running game), and **[Test] Run** for the specs.
+
+**[Release] Install** puts the committed version in Windows as an app: see [desktop apps](snek_luau/docs/desktop_apps.md). Debug builds keep notebooks of their own, in `%LOCALAPPDATA%/snek-sketch-debug/notebooks`.

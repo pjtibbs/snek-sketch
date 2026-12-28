@@ -102,8 +102,8 @@ local function layout(): UI.Node
     })
 end
 
---- Where notebooks are kept: --notebooks=<folder>, or Snek Sketches in Documents. A hidden run without the option uses
---- a folder of its own, so that tests never touch the real one.
+--- Where notebooks are kept: --notebooks=<folder>, or Snek Sketches in Documents. Without the option, debug builds and
+--- hidden runs use folders of their own, so that they never touch the real one.
 local function findRoot(): string
     local hidden = false
     for _, argument in snek.getArguments() do
@@ -114,9 +114,12 @@ local function findRoot(): string
         end
         hidden = hidden or argument == "--hidden"
     end
-    own_root = hidden
+    own_root = hidden or snek.isDebugBuild()
+    if own_root then
+        return if hidden then "user://hidden_run" else "user://notebooks"
+    end
     local documents = snek.getUserFolder("documents")
-    return if hidden or not documents then "user://hidden_run" else documents .. "/Snek Sketches"
+    return if documents then documents .. "/Snek Sketches" else "user://notebooks"
 end
 
 --- The notebook that was open, else any there is, else a new one.
