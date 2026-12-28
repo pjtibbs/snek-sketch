@@ -321,7 +321,7 @@ function Commands.register(app: Desk.App)
         run = function()
             GameSettings.values.theme_mode = if GameSettings.values.theme_mode == "light" then "dark" else "light"
         end})
-    command("fullscreen", "Full Screen", {shortcut = key(KEY.F11), checked = snek.isFullscreen,
+    command("fullscreen", "Full Screen", {shortcut = {key(KEY.F1), key(KEY.F11)}, in_text = true, checked = snek.isFullscreen,
         run = function() snek.setFullscreen(not snek.isFullscreen()) end})
     command("shortcuts", "Shortcuts…", {icon = icons.settings, run = function()
         app:dialog(UI.column({width = 640}, {app:shortcutsPage()}), {title = "Shortcuts"})

@@ -13,6 +13,7 @@
     "enable_pen": true,
     "enable_sketch": true,
     "enable_vector": false,
+    "enable_3d": false,
     "host_files": true,
     "luau": {
         "optimization": {"debug": 1, "release": 2},
