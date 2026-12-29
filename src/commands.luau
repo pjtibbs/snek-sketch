@@ -2,6 +2,7 @@
 -- Every command: menus, the toolbar, and shortcuts, and the dialogs they open.
 local ActionManager = require("@core/action_manager")
 local Desk = require("@core/desk")
+local Localization = require("@core/localization")
 local UI = require("@core/ui")
 local Book = require("./book")
 local GameSettings = require("./settings")
@@ -21,7 +22,7 @@ local key = ActionManager.key
 --- Says that something didn't work. nil says nothing.
 local function report(title: string, problem: string?)
     if problem then
-        desk:message({title = title, message = problem, choices = {{text = "OK"}}})
+        desk:message({title = title, message = problem, choices = {{text = UI.key("COMMON_OK")}}})
     end
 end
 
@@ -41,8 +42,8 @@ local function askName(title: string, name: string, done: (name: string) -> ())
     popup = desk:dialog(UI.column({gap = 12}, {
         field,
         UI.row({gap = 8, fill_x = true, items_x = "end"}, {
-            desk:button({text = "Cancel", on_click = function() popup:close() end}),
-            desk:button({text = "OK", primary = true, on_click = finish}),
+            desk:button({text = UI.key("COMMON_CANCEL"), on_click = function() popup:close() end}),
+            desk:button({text = UI.key("COMMON_OK"), primary = true, on_click = finish}),
         }),
     }), {title = title})
 end
@@ -66,19 +67,23 @@ local function newPage(section_id: string, after: string?)
 end
 
 local function deleteSection(section: Notebook.Section)
-    desk:confirm({title = "Delete section", yes = "Delete", no = "Cancel", danger = true,
-        message = `Move "{section.name}" and its {#section.pages} pages to the notebook's trash folder?`,
+    desk:confirm({title = UI.key("DIALOG_DELETE_SECTION"), yes = UI.key("COMMON_DELETE"), no = UI.key("COMMON_CANCEL"),
+        danger = true,
+        message = UI.key("DIALOG_MOVE_PAGE_NOTEBOOKS_TRASH",
+            {variables = {section = section.name, count = #section.pages}}),
         on_confirm = function()
-            report("Can't delete the section", Book.deleteSection(section.id))
+            report(Localization.get("DIALOG_CANT_DELETE_THE_SECTION"), Book.deleteSection(section.id))
         end})
 end
 
 function Commands.sectionMenu(section: Notebook.Section): { any }
     return {
-        {label = "New Page", icon = RES.icons.lucide.file_plus, run = function() newPage(section.id) end},
-        {label = "Rename", run = function() Commands.on_rename(section.id) end},
+        {label = Localization.get("MENU_NEW_PAGE"), icon = RES.icons.lucide.file_plus,
+            run = function() newPage(section.id) end},
+        {label = Localization.get("COMMON_RENAME"), run = function() Commands.on_rename(section.id) end},
         "-",
-        {label = "Delete…", icon = RES.icons.lucide.trash_2, run = function() deleteSection(section) end},
+        {label = Localization.get("MENU_DELETE"), icon = RES.icons.lucide.trash_2,
+            run = function() deleteSection(section) end},
     }
 end
 
@@ -113,11 +118,11 @@ function Commands.refreshNotebooks()
         table.insert(items, {label = found.name, checked = function(): boolean
             return Book.notebook ~= nil and Book.notebook.folder == found.folder
         end, run = function()
-            report("Can't open the notebook", Book.openNotebook(found.folder))
+            report(Localization.get("DIALOG_CANT_OPEN_THE_NOTEBOOK"), Book.openNotebook(found.folder))
         end})
     end
     if #items == 0 then
-        table.insert(items, {label = "No notebooks yet", enabled = function() return false end})
+        table.insert(items, {label = Localization.get("MENU_NO_NOTEBOOKS_YET"), enabled = function() return false end})
     end
 end
 
@@ -125,13 +130,17 @@ end
 function Commands.menus(): { any }
     Commands.refreshNotebooks()
     return {
-        {label = "File", items = {"new_notebook", {label = "Notebooks", icon = RES.icons.lucide.notebook,
+        {label = Localization.get("MENU_FILE"), items = {"new_notebook",
+            {label = Localization.get("MENU_NOTEBOOKS"), icon = RES.icons.lucide.notebook,
             submenu = notebook_items}, "open_notebook", "-", "new_section", "new_page", "-", "rename_page",
             "delete_page", "restore_page", "-", "quit"}},
-        {label = "Edit", items = {"undo", "redo", "-", "cut", "copy", "paste", "duplicate", "delete", "flip", "-",
+        {label = Localization.get("MENU_EDIT"), items = {"undo", "redo", "-", "cut", "copy", "paste", "duplicate",
+            "delete", "flip", "-",
             "select_all", "drop", "-", "clear"}},
-        {label = "Tool", items = {"pencil", "pen", "eraser", "lasso", "hand", "-", "larger", "smaller"}},
-        {label = "View", items = {"zoom_in", "zoom_out", "zoom_full", "fit", "turn_back", "-", "previous_page",
+        {label = Localization.get("MENU_TOOL"), items = {"pencil", "pen", "eraser", "lasso", "hand", "-", "larger",
+            "smaller"}},
+        {label = Localization.get("MENU_VIEW"), items = {"zoom_in", "zoom_out", "zoom_full", "fit", "turn_back", "-",
+            "previous_page",
             "next_page", "-", "sidebar", "light", "fullscreen", "-", "shortcuts"}},
     }
 end
@@ -151,42 +160,46 @@ function Commands.register(app: Desk.App)
             Tools.choose(id)
         end, checked = function(): boolean return Tools.current() == id end})
     end
-    tool("pencil", "Pencil", icons.pencil, KEY.B)
-    tool("pen", "Pen", icons.pen_tool, KEY.P)
-    tool("eraser", "Eraser", icons.eraser, KEY.E)
-    tool("lasso", "Lasso", icons.lasso, KEY.L)
-    tool("hand", "Hand", icons.hand, KEY.H)
-    command("larger", "Larger", {icon = icons.plus, shortcut = key(KEY.RIGHT_BRACKET), repeats = true,
+    tool("pencil", Localization.get("COMMAND_PENCIL"), icons.pencil, KEY.B)
+    tool("pen", Localization.get("COMMAND_PEN"), icons.pen_tool, KEY.P)
+    tool("eraser", Localization.get("COMMAND_ERASER"), icons.eraser, KEY.E)
+    tool("lasso", Localization.get("COMMAND_LASSO"), icons.lasso, KEY.L)
+    tool("hand", Localization.get("COMMAND_HAND"), icons.hand, KEY.H)
+    command("larger", Localization.get("COMMAND_LARGER"),
+        {icon = icons.plus, shortcut = key(KEY.RIGHT_BRACKET), repeats = true,
         run = function() Tools.stepSize(1) end})
-    command("smaller", "Smaller", {icon = icons.minus, shortcut = key(KEY.LEFT_BRACKET), repeats = true,
+    command("smaller", Localization.get("COMMAND_SMALLER"),
+        {icon = icons.minus, shortcut = key(KEY.LEFT_BRACKET), repeats = true,
         run = function() Tools.stepSize(-1) end})
 
     -- The notebook.
-    command("new_notebook", "New Notebook…", {icon = icons.notebook, run = function()
-        askName("New notebook", "Notebook", function(name)
-            report("Can't make the notebook", Book.newNotebook(name))
+    command("new_notebook", Localization.get("COMMAND_NEW_NOTEBOOK"), {icon = icons.notebook, run = function()
+        askName(Localization.get("DIALOG_NEW_NOTEBOOK"), Localization.get("DIALOG_NOTEBOOK"), function(name)
+            report(Localization.get("DIALOG_CANT_MAKE_THE_NOTEBOOK"), Book.newNotebook(name))
         end)
     end})
-    command("open_notebook", "Open Notebook Folder…", {icon = icons.folder_open, run = function()
-        app:openFolder({title = "Open a notebook's folder"}, function(paths: any, problem: string?)
+    command("open_notebook", Localization.get("COMMAND_OPEN_NOTEBOOK"), {icon = icons.folder_open, run = function()
+        app:openFolder({title = Localization.get("DIALOG_OPEN_A_NOTEBOOKS_FOLDER")}, function(paths: any, problem: string?)
             local folder = if type(paths) == "table" then paths[1] else paths
             if folder then
-                report("Can't open the notebook", Book.openNotebook((string.gsub(folder, "\\", "/"))))
+                report(Localization.get("DIALOG_CANT_OPEN_THE_NOTEBOOK"),
+                    Book.openNotebook((string.gsub(folder, "\\", "/"))))
             elseif problem then
-                report("Can't open the notebook", problem)
+                report(Localization.get("DIALOG_CANT_OPEN_THE_NOTEBOOK"), problem)
             end
         end)
     end})
-    command("new_section", "New Section", {icon = icons.folder_plus, run = function()
+    command("new_section", Localization.get("COMMAND_NEW_SECTION"), {icon = icons.folder_plus, run = function()
         local notebook = Book.notebook
         if notebook then
-            local section = notebook:addSection("Section")
+            local section = notebook:addSection(Localization.get("DIALOG_SECTION"))
             Book.structureChanged()
             Book.turnTo(section.pages[1].id)
             Commands.on_rename(section.id)
         end
     end})
-    command("new_page", "New Page", {icon = icons.file_plus, shortcut = key(KEY.N, {ctrl = true}), run = function()
+    command("new_page", Localization.get("COMMAND_NEW_PAGE"),
+        {icon = icons.file_plus, shortcut = key(KEY.N, {ctrl = true}), run = function()
         local page, section = currentPage()
         local notebook = Book.notebook
         if page and section then
@@ -195,25 +208,25 @@ function Commands.register(app: Desk.App)
             newPage(notebook.sections[1].id)
         end
     end})
-    command("rename_page", "Rename Page", {shortcut = key(KEY.F2), run = function()
+    command("rename_page", Localization.get("COMMAND_RENAME_PAGE"), {shortcut = key(KEY.F2), run = function()
         local page = currentPage()
         if page then
             Commands.on_rename(page.id)
         end
     end})
-    command("delete_page", "Delete Page", {icon = icons.trash_2, run = function()
+    command("delete_page", Localization.get("COMMAND_DELETE_PAGE"), {icon = icons.trash_2, run = function()
         local id = Book.currentId()
         if id then
-            report("Can't delete the page", Book.deletePage(id))
+            report(Localization.get("DIALOG_CANT_DELETE_THE_PAGE"), Book.deletePage(id))
         end
     end})
-    command("restore_page", "Bring Back Deleted Page", {
+    command("restore_page", Localization.get("COMMAND_RESTORE_PAGE"), {
         enabled = function(): boolean return Book.notebook ~= nil and #Book.notebook.trash > 0 end,
         run = function()
             local notebook = Book.notebook
             if notebook then
                 local page, problem = notebook:restoreLast()
-                report("Can't bring the page back", problem)
+                report(Localization.get("DIALOG_CANT_BRING_PAGE_BACK"), problem)
                 Book.structureChanged()
                 if page then
                     Book.turnTo(page.id)
@@ -229,11 +242,14 @@ function Commands.register(app: Desk.App)
             end
         end
     end
-    command("previous_page", "Previous Page", {icon = icons.chevron_up, shortcut = key(KEY.PAGE_UP), run = turn(-1)})
-    command("next_page", "Next Page", {icon = icons.chevron_down, shortcut = key(KEY.PAGE_DOWN), run = turn(1)})
+    command("previous_page", Localization.get("COMMAND_PREVIOUS_PAGE"),
+        {icon = icons.chevron_up, shortcut = key(KEY.PAGE_UP), run = turn(-1)})
+    command("next_page", Localization.get("COMMAND_NEXT_PAGE"),
+        {icon = icons.chevron_down, shortcut = key(KEY.PAGE_DOWN), run = turn(1)})
 
     -- The drawing.
-    command("undo", "Undo", {icon = icons.undo_2, shortcut = key(KEY.Z, {ctrl = true}), repeats = true,
+    command("undo", Localization.get("COMMAND_UNDO"),
+        {icon = icons.undo_2, shortcut = key(KEY.Z, {ctrl = true}), repeats = true,
         enabled = function(): boolean
             local page = Book.page()
             return floating() or (page ~= nil and page:getUndoCounts() > 0)
@@ -245,32 +261,34 @@ function Commands.register(app: Desk.App)
                 page:undo()
             end
         end)})
-    command("redo", "Redo", {icon = icons.redo_2, repeats = true,
+    command("redo", Localization.get("COMMAND_REDO"), {icon = icons.redo_2, repeats = true,
         shortcut = {key(KEY.Y, {ctrl = true}), key(KEY.Z, {ctrl = true, shift = true})},
         enabled = function(): boolean
             local page = Book.page()
             return not floating() and page ~= nil and select(2, page:getUndoCounts()) > 0
         end, run = change(function(page) page:redo() end)})
-    command("cut", "Cut", {icon = icons.scissors, shortcut = key(KEY.X, {ctrl = true}), enabled = floating,
+    command("cut", Localization.get("COMMAND_CUT"),
+        {icon = icons.scissors, shortcut = key(KEY.X, {ctrl = true}), enabled = floating,
         run = change(function()
             Book.clip = Book.lasso:copy()
             Book.lasso:clear()
         end)})
-    command("copy", "Copy", {icon = icons.copy, shortcut = key(KEY.C, {ctrl = true}), enabled = floating,
+    command("copy", Localization.get("COMMAND_COPY"),
+        {icon = icons.copy, shortcut = key(KEY.C, {ctrl = true}), enabled = floating,
         run = function() Book.clip = Book.lasso:copy() end})
     local function paste(page: SketchPage, clip: any, x: number?, y: number?)
         Book.saveNow()
         Book.lasso:paste(page, clip, x, y)
         Tools.choose("lasso")
     end
-    command("paste", "Paste", {icon = icons.clipboard_paste, shortcut = key(KEY.V, {ctrl = true}),
+    command("paste", Localization.get("COMMAND_PASTE"), {icon = icons.clipboard_paste, shortcut = key(KEY.V, {ctrl = true}),
         enabled = function(): boolean return Book.clip ~= nil and hasPage() end,
         run = change(function(page)
             if Book.clip then
                 paste(page, Book.clip, Book.view.x, Book.view.y)
             end
         end)})
-    command("duplicate", "Duplicate", {shortcut = key(KEY.D, {ctrl = true}), enabled = floating,
+    command("duplicate", Localization.get("COMMAND_DUPLICATE"), {shortcut = key(KEY.D, {ctrl = true}), enabled = floating,
         run = change(function(page)
             local clip = Book.lasso:copy()
             if clip then
@@ -278,19 +296,22 @@ function Commands.register(app: Desk.App)
                 paste(page, clip, clip.middle_x + clip.place.x + shift, clip.middle_y + clip.place.y + shift)
             end
         end)})
-    command("delete", "Delete", {icon = icons.trash_2, shortcut = {key(KEY.DELETE), key(KEY.BACKSPACE)}, enabled = floating,
+    command("delete", Localization.get("COMMAND_DELETE"),
+        {icon = icons.trash_2, shortcut = {key(KEY.DELETE), key(KEY.BACKSPACE)}, enabled = floating,
         run = change(function() Book.lasso:clear() end)})
-    command("flip", "Flip", {icon = icons.flip_horizontal_2, enabled = floating, run = function() Book.lasso:flip() end})
-    command("select_all", "Select All", {shortcut = key(KEY.A, {ctrl = true}), enabled = hasPage,
+    command("flip", Localization.get("COMMAND_FLIP"),
+        {icon = icons.flip_horizontal_2, enabled = floating, run = function() Book.lasso:flip() end})
+    command("select_all", Localization.get("COMMAND_SELECT_ALL"), {shortcut = key(KEY.A, {ctrl = true}), enabled = hasPage,
         run = change(function(page)
             Book.settle()
             Book.saveNow()
             Tools.choose("lasso")
             Book.lasso:pickAll(page)
         end)})
-    command("drop", "Put Down", {icon = icons.check, shortcut = {key(KEY.ENTER), key(KEY.ESCAPE)}, enabled = floating,
+    command("drop", Localization.get("COMMAND_DROP"),
+        {icon = icons.check, shortcut = {key(KEY.ENTER), key(KEY.ESCAPE)}, enabled = floating,
         run = Book.settle})
-    command("clear", "Clear Page", {enabled = hasPage, run = change(function(page)
+    command("clear", Localization.get("COMMAND_CLEAR"), {enabled = hasPage, run = change(function(page)
         Book.settle()
         page:clear()
     end)})
@@ -299,15 +320,18 @@ function Commands.register(app: Desk.App)
     local function zoom(by: number): () -> ()
         return function() Book.view:setZoom(Book.view.zoom * by) end
     end
-    command("zoom_in", "Zoom In", {icon = icons.zoom_in, shortcut = key(KEY.EQUAL, {ctrl = true}), repeats = true,
+    command("zoom_in", Localization.get("COMMAND_ZOOM_IN"),
+        {icon = icons.zoom_in, shortcut = key(KEY.EQUAL, {ctrl = true}), repeats = true,
         run = zoom(1.25)})
-    command("zoom_out", "Zoom Out", {icon = icons.zoom_out, shortcut = key(KEY.MINUS, {ctrl = true}), repeats = true,
+    command("zoom_out", Localization.get("COMMAND_ZOOM_OUT"),
+        {icon = icons.zoom_out, shortcut = key(KEY.MINUS, {ctrl = true}), repeats = true,
         run = zoom(0.8)})
-    command("zoom_full", "Real Size", {shortcut = key(KEY.ONE, {ctrl = true}), run = function() Book.view:setZoom(1) end})
-    command("fit", "Whole Page", {icon = icons.maximize, shortcut = key(KEY.HOME), run = Book.fitPage})
-    command("turn_back", "Straighten", {icon = icons.rotate_ccw, shortcut = key(KEY.R),
+    command("zoom_full", Localization.get("COMMAND_ZOOM_FULL"),
+        {shortcut = key(KEY.ONE, {ctrl = true}), run = function() Book.view:setZoom(1) end})
+    command("fit", Localization.get("COMMAND_FIT"), {icon = icons.maximize, shortcut = key(KEY.HOME), run = Book.fitPage})
+    command("turn_back", Localization.get("COMMAND_TURN_BACK"), {icon = icons.rotate_ccw, shortcut = key(KEY.R),
         run = function() Book.view:setAngle(0) end})
-    command("sidebar", "Notebook", {icon = icons.panel_left, shortcut = key(KEY.TAB),
+    command("sidebar", Localization.get("COMMAND_SIDEBAR"), {icon = icons.panel_left, shortcut = key(KEY.TAB),
         checked = function(): boolean return Commands.sidebar ~= nil and not Commands.sidebar:isSplitCollapsed() end,
         run = function()
             local pane = Commands.sidebar
@@ -316,17 +340,18 @@ function Commands.register(app: Desk.App)
                 GameSettings.values.sidebar_open = not pane:isSplitCollapsed()
             end
         end})
-    command("light", "Light Theme", {icon = icons.sun,
+    command("light", Localization.get("COMMAND_LIGHT"), {icon = icons.sun,
         checked = function(): boolean return GameSettings.values.theme_mode == "light" end,
         run = function()
             GameSettings.values.theme_mode = if GameSettings.values.theme_mode == "light" then "dark" else "light"
         end})
-    command("fullscreen", "Full Screen", {shortcut = {key(KEY.F1), key(KEY.F11)}, in_text = true, checked = snek.isFullscreen,
+    command("fullscreen", Localization.get("COMMAND_FULLSCREEN"),
+        {shortcut = {key(KEY.F1), key(KEY.F11)}, in_text = true, checked = snek.isFullscreen,
         run = function() snek.setFullscreen(not snek.isFullscreen()) end})
-    command("shortcuts", "Shortcuts…", {icon = icons.settings, run = function()
-        app:dialog(UI.column({width = 640}, {app:shortcutsPage()}), {title = "Shortcuts"})
+    command("shortcuts", Localization.get("COMMAND_SHORTCUTS"), {icon = icons.settings, run = function()
+        app:dialog(UI.column({width = 640}, {app:shortcutsPage()}), {title = UI.key("DIALOG_SHORTCUTS")})
     end})
-    command("quit", "Quit", {shortcut = key(KEY.Q, {ctrl = true}), run = function()
+    command("quit", Localization.get("COMMAND_QUIT"), {shortcut = key(KEY.Q, {ctrl = true}), run = function()
         Commands.close()
     end})
 end
@@ -338,11 +363,12 @@ function Commands.close()
         snek.quit()
         return
     end
-    desk:message({title = "Not everything is saved", message = `{problem}\nQuitting now loses what isn't saved.`,
+    desk:message({title = UI.key("DIALOG_NOT_EVERYTHING_IS_SAVED"),
+        message = UI.key("DIALOG_QUITTING_NOW_LOSES_WHAT", {variables = {problem = tostring(problem)}}),
         choices = {
-            {text = "Try again", on_choose = Commands.close},
-            {text = "Quit anyway", danger = true, on_choose = function() snek.quit() end},
-            {text = "Keep drawing"},
+            {text = UI.key("DIALOG_TRY_AGAIN"), on_choose = Commands.close},
+            {text = UI.key("DIALOG_QUIT_ANYWAY"), danger = true, on_choose = function() snek.quit() end},
+            {text = UI.key("DIALOG_KEEP_DRAWING")},
         }, cancel = 3})
 end
 

@@ -2,6 +2,7 @@
 -- The open notebook and its pages in memory: turning pages, saving them, and the lasso's piece on the page in view.
 -- A page left behind stays open until it's saved, and a few stay a while longer with their undo.
 local CanvasView = require("@core/canvas_view")
+local Localization = require("@core/localization")
 local GameSettings = require("./settings")
 local Lasso = require("./lasso")
 local Notebook = require("./notebook")
@@ -173,7 +174,7 @@ local function finishSaves(only: string?): string?
                 state, problem = entry.page:finishSave()
             end
             if state ~= "saved" and entry.page:getBounds() ~= nil then
-                failed = problem or "it couldn't be written"
+                failed = problem or Localization.get("SAVE_IT_COULDNT_BE_WRITTEN")
             end
         end
     end
@@ -201,7 +202,7 @@ function Book.openNotebook(folder: string, page: string?): string?
     end
     local problem = Book.saveAll()
     if problem then
-        return `the open notebook can't be saved: {problem}`
+        return Localization.get("SAVE_OPEN_NOTEBOOK_CANT_SAVED", {variables = {problem = tostring(problem)}})
     end
     local locked = Notebook.lock(folder)
     if locked then
@@ -278,7 +279,7 @@ function Book.deleteSection(id: string): string?
     if not notebook then
         return nil
     elseif #notebook.sections == 1 then
-        return "a notebook keeps at least one section"
+        return Localization.get("SAVE_NOTEBOOK_KEEPS_LEAST_ONE")
     end
     local section = notebook:findSection(id)
     if section then
@@ -307,19 +308,20 @@ end
 function Book.saveStatus(): (string, boolean)
     local notebook = Book.notebook
     if notebook and notebook.problem then
-        return `The notebook's index can't be saved: {notebook.problem}`, true
+        return Localization.get("SAVE_NOTEBOOKS_INDEX_CANT_SAVED", {variables = {problem = tostring(notebook.problem)}}),
+            true
     end
     if Book.lasso:isFloating() then
-        return "Saves once the piece is put down", false
+        return Localization.get("SAVE_SAVES_ONCE_PIECE_PUT"), false
     end
     local waiting = false
     for _, entry in open do
         if entry.problem then
-            return `Can't save: {entry.problem}. Trying again.`, true
+            return Localization.get("SAVE_CANT_SAVE_TRYING_AGAIN", {variables = {problem = tostring(entry.problem)}}), true
         end
         waiting = waiting or entry.page:getSaveState() ~= "saved" and entry.page:getBounds() ~= nil
     end
-    return if waiting then "Saving…" else "Saved", false
+    return if waiting then Localization.get("SAVE_SAVING") else Localization.get("SAVE_SAVED"), false
 end
 
 --- Saves what's been still for a moment, and closes pages left behind. Call it every frame.

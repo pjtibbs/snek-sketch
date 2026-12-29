@@ -65,7 +65,8 @@ local function colorDots(): UI.Node
 end
 
 local function layout(): UI.Node
-    size_field = desk:numberField({value = 3.4, min = 0.5, max = 400, step = 0.1, log = true, width = 120, label = "Size",
+    size_field = desk:numberField({value = 3.4, min = 0.5, max = 400, step = 0.1, log = true, width = 120,
+        label = UI.key("MAIN_SIZE"),
         on_change = Tools.setSize} :: any)
     local page = UI.split({fill_x = true, fill_y = true, collapsible = true, size = GameSettings.values.sidebar_width,
         collapsed = not GameSettings.values.sidebar_open, min_first = 180, min_second = 400,
@@ -134,17 +135,18 @@ local function openLast()
     end
     if not Book.notebook and problem ~= Notebook.OPEN_ELSEWHERE then
         local found = Notebook.list(Book.root)[1]
-        local other = if found then Book.openNotebook(found.folder) else Book.newNotebook("Sketchbook")
+        local other = if found then Book.openNotebook(found.folder)
+            else Book.newNotebook(Localization.get("MAIN_SKETCHBOOK"))
         problem = problem or other
     end
     if problem == Notebook.OPEN_ELSEWHERE then
-        desk:message({title = "Already open", message = "Your notebook is open in another Snek Sketch window. "
-            .. "To draw in another one here, choose it in File > Notebooks.", choices = {
-            {text = "Close this window", on_choose = Commands.close},
-            {text = "Choose another"},
+        desk:message({title = UI.key("MAIN_ALREADY_OPEN"), message = UI.key("MAIN_YOUR_NOTEBOOK_OPEN_ANOTHER"), choices = {
+            {text = UI.key("MAIN_CLOSE_THIS_WINDOW"), on_choose = Commands.close},
+            {text = UI.key("MAIN_CHOOSE_ANOTHER")},
         }, cancel = 2})
     elseif problem then
-        desk:message({title = "Can't open the notebook", message = problem, choices = {{text = "OK"}}})
+        desk:message({title = UI.key("MAIN_CANT_OPEN_THE_NOTEBOOK"), message = problem,
+            choices = {{text = UI.key("COMMON_OK")}}})
     end
 end
 

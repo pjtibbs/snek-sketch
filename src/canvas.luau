@@ -2,6 +2,7 @@
 -- The page on screen: drawing on it with the pen, moving around it, and the lasso. Pen samples do the drawing, because
 -- there are more of them than frames; the UI's pointer events do the wheel and the panning.
 local Desk = require("@core/desk")
+local Localization = require("@core/localization")
 local Pen = require("@core/pen")
 local Sketch = require("@core/sketch")
 local UI = require("@core/ui")
@@ -227,7 +228,8 @@ local function draw(rect: UI.Rect)
         snek.setTransform()
         drawLasso()
     elseif Book.page_problem then
-        Desk.drawText(`This page can't be opened: {Book.page_problem}`, desk:getTheme().fonts.body, Tools.COLORS[1],
+        Desk.drawText(Localization.get("CANVAS_PAGE_CANT_OPENED", {variables = {problem = tostring(Book.page_problem)}}),
+            desk:getTheme().fonts.body, Tools.COLORS[1],
             rect.x + 24, rect.y, rect.width - 48, rect.height, "center")
     end
     snek.setClipRect()

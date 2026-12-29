@@ -1,1 +1,93 @@
 GAME_TITLE,Snek Sketch
+COMMON_OK,OK
+COMMON_CANCEL,Cancel
+COMMON_DELETE,Delete
+COMMON_RENAME,Rename
+DIALOG_DELETE_SECTION,Delete section
+DIALOG_MOVE_PAGE_NOTEBOOKS_TRASH,"Move ""{{section}}"" and its {{count}} page{{count == 1 ? """" : ""s""}} to the notebook's trash folder?"
+DIALOG_CANT_DELETE_THE_SECTION,Can't delete the section
+DIALOG_CANT_OPEN_THE_NOTEBOOK,Can't open the notebook
+DIALOG_NEW_NOTEBOOK,New notebook
+DIALOG_NOTEBOOK,Notebook
+DIALOG_CANT_MAKE_THE_NOTEBOOK,Can't make the notebook
+DIALOG_OPEN_A_NOTEBOOKS_FOLDER,Open a notebook's folder
+DIALOG_SECTION,Section
+DIALOG_CANT_DELETE_THE_PAGE,Can't delete the page
+DIALOG_CANT_BRING_PAGE_BACK,Can't bring the page back
+DIALOG_SHORTCUTS,Shortcuts
+DIALOG_NOT_EVERYTHING_IS_SAVED,Not everything is saved
+DIALOG_QUITTING_NOW_LOSES_WHAT,{{problem}}\nQuitting now loses what isn't saved.
+DIALOG_TRY_AGAIN,Try again
+DIALOG_QUIT_ANYWAY,Quit anyway
+DIALOG_KEEP_DRAWING,Keep drawing
+MENU_NEW_PAGE,New Page
+MENU_DELETE,Delete…
+MENU_NO_NOTEBOOKS_YET,No notebooks yet
+MENU_FILE,File
+MENU_NOTEBOOKS,Notebooks
+MENU_EDIT,Edit
+MENU_TOOL,Tool
+MENU_VIEW,View
+COMMAND_PENCIL,Pencil
+COMMAND_PEN,Pen
+COMMAND_ERASER,Eraser
+COMMAND_LASSO,Lasso
+COMMAND_HAND,Hand
+COMMAND_LARGER,Larger
+COMMAND_SMALLER,Smaller
+COMMAND_NEW_NOTEBOOK,New Notebook…
+COMMAND_OPEN_NOTEBOOK,Open Notebook Folder…
+COMMAND_NEW_SECTION,New Section
+COMMAND_NEW_PAGE,New Page
+COMMAND_RENAME_PAGE,Rename Page
+COMMAND_DELETE_PAGE,Delete Page
+COMMAND_RESTORE_PAGE,Bring Back Deleted Page
+COMMAND_PREVIOUS_PAGE,Previous Page
+COMMAND_NEXT_PAGE,Next Page
+COMMAND_UNDO,Undo
+COMMAND_REDO,Redo
+COMMAND_CUT,Cut
+COMMAND_COPY,Copy
+COMMAND_PASTE,Paste
+COMMAND_DUPLICATE,Duplicate
+COMMAND_DELETE,Delete
+COMMAND_FLIP,Flip
+COMMAND_SELECT_ALL,Select All
+COMMAND_DROP,Put Down
+COMMAND_CLEAR,Clear Page
+COMMAND_ZOOM_IN,Zoom In
+COMMAND_ZOOM_OUT,Zoom Out
+COMMAND_ZOOM_FULL,Real Size
+COMMAND_FIT,Whole Page
+COMMAND_TURN_BACK,Straighten
+COMMAND_SIDEBAR,Notebook
+COMMAND_LIGHT,Light Theme
+COMMAND_FULLSCREEN,Full Screen
+COMMAND_SHORTCUTS,Shortcuts…
+COMMAND_QUIT,Quit
+SAVE_IT_COULDNT_BE_WRITTEN,it couldn't be written
+SAVE_OPEN_NOTEBOOK_CANT_SAVED,the open notebook can't be saved: {{problem}}
+SAVE_NOTEBOOK_KEEPS_LEAST_ONE,a notebook keeps at least one section
+SAVE_NOTEBOOKS_INDEX_CANT_SAVED,The notebook's index can't be saved: {{problem}}
+SAVE_SAVES_ONCE_PIECE_PUT,Saves once the piece is put down
+SAVE_CANT_SAVE_TRYING_AGAIN,Can't save: {{problem}}. Trying again.
+SAVE_SAVING,Saving…
+SAVE_SAVED,Saved
+CANVAS_PAGE_CANT_OPENED,This page can't be opened: {{problem}}
+MAIN_SIZE,Size
+MAIN_SKETCHBOOK,Sketchbook
+MAIN_ALREADY_OPEN,Already open
+MAIN_YOUR_NOTEBOOK_OPEN_ANOTHER,"Your notebook is open in another Snek Sketch window. To draw in another one here, choose it in File > Notebooks."
+MAIN_CLOSE_THIS_WINDOW,Close this window
+MAIN_CHOOSE_ANOTHER,Choose another
+MAIN_CANT_OPEN_THE_NOTEBOOK,Can't open the notebook
+NOTEBOOK_ALREADY_OPEN_ANOTHER_SNEK,it's already open in another Snek Sketch window
+NOTEBOOK_FOUND_PAGES,Found pages
+NOTEBOOK_PAGE,Page {{number}}
+NOTEBOOK_SKETCHES,Sketches
+NOTEBOOK_THERE_NO_NOTEBOOK_FOLDER,there is no notebook in that folder
+NOTEBOOK_MADE_BY_NEWER_SNEK,it was made by a newer Snek Sketch
+NOTEBOOK_NOTEBOOK,Notebook
+NOTEBOOK_NO_SUCH_PAGE,no such page
+NOTEBOOK_NO_SUCH_SECTION,no such section
+NOTEBOOK_THE_TRASH_IS_EMPTY,the trash is empty

@@ -2,6 +2,7 @@
 -- A notebook: a folder with a readable index (notebook.luau) of its sections and pages, and a file for each page in
 -- pages/. Every change writes the index at once. Nothing here deletes a drawing: a deleted page's file moves to trash/,
 -- and page files the index doesn't know come back in a section of their own.
+local Localization = require("@core/localization")
 local Notebook = {}
 Notebook.__index = Notebook
 
@@ -24,12 +25,17 @@ export type Notebook = typeof(setmetatable({} :: Data, Notebook))
 
 Notebook.INDEX = "notebook.luau"
 --- Why a notebook can't be opened while another window of the app has it.
-Notebook.OPEN_ELSEWHERE = "it's already open in another Snek Sketch window"
+Notebook.OPEN_ELSEWHERE = Localization.get("NOTEBOOK_ALREADY_OPEN_ANOTHER_SNEK")
 -- There while a window has the notebook open. OneDrive skips names like this, and would otherwise wait for the file.
 local LOCK = "~$open.tmp"
 local FORMAT = 1
 local ID_LETTERS = "abcdefghijkmnpqrstuvwxyz23456789"
-local FOUND = "Found pages"
+local FOUND = Localization.get("NOTEBOOK_FOUND_PAGES")
+
+--- What a page is called until the user names it. nextName gives a pattern for the number, to find the ones taken.
+local function pageName(number: number | string): string
+    return Localization.get("NOTEBOOK_PAGE", {variables = {number = number}})
+end
 
 local function newId(): string
     local letters = {}
@@ -104,7 +110,8 @@ function Notebook.create(parent: string, name: string): (Notebook?, string?)
     end
     local data: Data = {folder = folder, name = name, sections = {}, trash = {}, problem = nil}
     local self = setmetatable(data, Notebook)
-    self.sections = {{id = newId(), name = "Sketches", pages = {{id = newId(), name = "Page 1"}}}}
+    self.sections = {{id = newId(), name = Localization.get("NOTEBOOK_SKETCHES"),
+        pages = {{id = newId(), name = pageName(1)}}}}
     if not self:save() then
         return nil, self.problem
     end
@@ -122,7 +129,7 @@ local function adoptUnknownPages(self: Notebook): boolean
     for _, path in snek.list(self.folder .. "/pages", {folders = false}) or {} do
         local id = string.match(path, "([%w_%-]+)%.page$")
         if id and not known[id] then
-            table.insert(found, {id = id, name = `Page {#found + 1}`})
+            table.insert(found, {id = id, name = pageName(#found + 1)})
         end
     end
     if #found > 0 then
@@ -136,7 +143,7 @@ end
 function Notebook.lock(folder: string): string?
     -- Locking would make a folder that isn't there.
     if not snek.pathInfo(folder) then
-        return "there is no notebook in that folder"
+        return Localization.get("NOTEBOOK_THERE_NO_NOTEBOOK_FOLDER")
     end
     local _, problem = snek.lockFile(`{folder}/{LOCK}`)
     -- Any other problem is no reason to keep the drawings from being seen.
@@ -160,10 +167,10 @@ function Notebook.open(folder: string): (Notebook?, string?)
         elseif problem then
             return nil, details or tostring(problem)
         elseif not snek.pathInfo(folder .. "/pages") then
-            return nil, "there is no notebook in that folder"
+            return nil, Localization.get("NOTEBOOK_THERE_NO_NOTEBOOK_FOLDER")
         end
     elseif type(data) == "table" and type(data.format) == "number" and data.format > FORMAT then
-        return nil, "it was made by a newer Snek Sketch"
+        return nil, Localization.get("NOTEBOOK_MADE_BY_NEWER_SNEK")
     elseif not isIndex(data) then
         data = nil
         broken = true
@@ -174,13 +181,15 @@ function Notebook.open(folder: string): (Notebook?, string?)
             return nil, tostring(move_problem)
         end
     end
-    local from = data or {name = string.match(folder, "([^/]+)$") or "Notebook", sections = {}, trash = {}}
+    local from = data or {name = string.match(folder, "([^/]+)$") or Localization.get("NOTEBOOK_NOTEBOOK"), sections = {},
+        trash = {}}
     local fields: Data = {folder = folder, name = from.name, sections = from.sections,
         trash = if type(from.trash) == "table" then from.trash else {}, problem = nil}
     local self = setmetatable(fields, Notebook)
     local changed = adoptUnknownPages(self)
     if #self.sections == 0 then
-        self.sections = {{id = newId(), name = "Sketches", pages = {{id = newId(), name = "Page 1"}}}}
+        self.sections = {{id = newId(), name = Localization.get("NOTEBOOK_SKETCHES"),
+            pages = {{id = newId(), name = pageName(1)}}}}
         changed = true
     end
     if changed or data == nil then
@@ -249,11 +258,11 @@ function Notebook.neighbor(self: Notebook, id: string, step: number): Page?
 end
 
 local function nextName(section: Section): string
-    local most = 0
+    local most, taken = 0, `^{pageName("(%d+)")}$`
     for _, page in section.pages do
-        most = math.max(most, tonumber(string.match(page.name, "^Page (%d+)$")) or 0)
+        most = math.max(most, tonumber(string.match(page.name, taken) or "") or 0)
     end
-    return `Page {most + 1}`
+    return pageName(most + 1)
 end
 
 --- Adds an empty page after another, or at the end of a section.
@@ -273,7 +282,7 @@ end
 
 --- Adds a section with one empty page.
 function Notebook.addSection(self: Notebook, name: string): Section
-    local section: Section = {id = newId(), name = name, pages = {{id = newId(), name = "Page 1"}}}
+    local section: Section = {id = newId(), name = name, pages = {{id = newId(), name = pageName(1)}}}
     table.insert(self.sections, section)
     self:save()
     return section
@@ -318,7 +327,7 @@ end
 function Notebook.deletePage(self: Notebook, id: string): (boolean, string?)
     local page, section, at = self:find(id)
     if not page or not section then
-        return false, "no such page"
+        return false, Localization.get("NOTEBOOK_NO_SUCH_PAGE")
     end
     local path = self:pagePath(id)
     if snek.pathInfo(path) then
@@ -337,7 +346,7 @@ end
 function Notebook.deleteSection(self: Notebook, id: string): (boolean, string?)
     local section, at = self:findSection(id)
     if not section then
-        return false, "no such section"
+        return false, Localization.get("NOTEBOOK_NO_SUCH_SECTION")
     end
     while section.pages[1] do
         local ok, problem = self:deletePage(section.pages[1].id)
@@ -354,7 +363,7 @@ end
 function Notebook.restoreLast(self: Notebook): (Page?, string?)
     local entry = self.trash[#self.trash]
     if not entry then
-        return nil, "the trash is empty"
+        return nil, Localization.get("NOTEBOOK_THE_TRASH_IS_EMPTY")
     end
     local moved, problem = snek.move(`{self.folder}/trash/{entry.id}.page`, self:pagePath(entry.id))
     if not moved then
