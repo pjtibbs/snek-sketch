@@ -315,6 +315,22 @@
             "problemMatcher": []
         },
         {
+            "label": "Install VS Code Extension",
+            "type": "process",
+            "command": "${workspaceFolder}/venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "args": [
+                "snek_luau/tools/project_tasks.py",
+                "install-vscode"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "Count Lines of Code",
             "type": "process",
             "command": "${workspaceFolder}/venv/bin/python",
